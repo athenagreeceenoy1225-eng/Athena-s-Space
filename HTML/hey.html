@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Athena's Blog</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      color: black;
+      background: url("szaaaaaaaaaaa.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+    nav {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px 10px;
+      display: flex;
+      gap: 10px;
+      border-radius: 10px;
+      z-index: 1000;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: black;
+      font-weight: bold;
+      font-family: "Times New Roman";
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    nav button:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    section {
+      display: none;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center;     
+      text-align: center;    
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    section.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-family: "Times New Roman";
+      margin: 30px auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 700px;
+      min-height: 220px;
+      padding: 28px;
+      font-size: 1.2rem;
+    }
+    .card img {
+      max-width: 85%;
+      height: auto;
+    }
+    .sidebar-img img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .image-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .image-overlay-card {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+    .image-overlay-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+    .overlay-text {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2em;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 8px;
+      text-align: center;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    .image-overlay-card:hover .overlay-text {
+      opacity: 1;
+    }
+    .image-overlay-card:hover img {
+      transform: scale(1.05);
+    }
+    video.content-video {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    footer {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+      font-family: "Times New Roman";
+      text-align: center;
+      padding: 16px;
+      font-size: 1rem;
+      width: 100%;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+
+
+<nav>
+  <button data-target="home">Home</button>
+  <button data-target="about">About</button>
+  <button data-target="school">School</button>
+  <button data-target="hobbies">Hobbies</button>
+  <button data-target="ambition">Ambition</button>
+  <button data-target="people">People</button>
+  <button data-target="socials">Socials</button>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="active">
+  <div class="card">
+    <video autoplay muted loop playsinline class="content-video">
+      <source src="Welcome to Athena’s Blog (1).mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="card">
+    <p><i>Hi! I'm Athena Greece A. Enoy...</i></p>
+    <div class="image-gallery">
+      <div class="image-overlay-card"><img src="11.jpg"><span class="overlay-text">Profile</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- School Section -->
+<section id="school">
+  <h2>My Educational Path</h2>
+  <div class="card">
+    <p><i>Studied at Sgt. Miguel Canoy Memorial Central School...</i></p>
+    <div class="image-overlay-card"><img src="elem.jpg"><span class="overlay-text">Elementary</span></div>
+  </div>
+</section>
+
+<!-- Hobbies Section -->
+<section id="hobbies">
+  <h2>Things I Love Doing</h2>
+  <div class="card">
+    <p><i>Volleyball & Mobile Legends</i></p>
+    <div class="image-overlay-card"><img src="volleyball.jpg"><span class="overlay-text">Volleyball</span></div>
+    <div class="image-overlay-card"><img src="ML.jpg"><span class="overlay-text">Mobile Legends</span></div>
+  </div>
+</section>
+
+<!-- Ambition Section -->
+<section id="ambition">
+  <h2>My Ambition</h2>
+  <div class="card">
+    <p><i>I've always wanted to be a nurse...</i></p>
+  </div>
+</section>
+
+<!-- People Section -->
+<section id="people">
+  <h2>Important People</h2>
+  <div class="card">
+    <p><i>Family & Friends</i></p>
+  </div>
+</section>
+
+<!-- Socials Section -->
+<section id="socials">
+  <h2>My Socials</h2>
+  <div class="card">
+    <p><i>Gmail: athenagreeceenoy1225@gmail.com</i></p>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Athena's Blog</p>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    const target = document.getElementById(id);
+    if(target) target.classList.add("active");
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+      showSection(targetId);
+    });
+  });
+
+  document.addEventListener("DOMContentLoaded", () => showSection("home"));
+</script>
+</body>
+</html>
